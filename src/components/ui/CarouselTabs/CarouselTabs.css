@@ -1,0 +1,94 @@
+/**
+ * CarouselTabs.css
+ * src/components/ui/CarouselTabs/CarouselTabs.css
+ *
+ * Layout only — no colour opinions beyond what matches the existing
+ * WorklistHeadSlider shell (white card, rounded, subtle shadow).
+ *
+ * Arrows sit INLINE left and right of the scroll track (flex row).
+ */
+
+/* ── Root — horizontal flex: [arrow] [track] [arrow] ────────────────────────── */
+.carousel-tabs {
+     display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    min-height: 81px;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0px 8px 20px 0px #00000014;
+
+}
+
+/* ── Scrollable track ────────────────────────────────────────────────────────── */
+.carousel-tabs__track {
+  flex: 1;                   /* take all remaining space between arrows */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  overflow-x: auto;
+  gap : 36px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-tabs__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Individual tab wrapper ──────────────────────────────────────────────────── */
+.carousel-tabs__tab-wrapper {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Arrow buttons — matches existing WorklistHeadSlider style ───────────────── */
+.carousel-tabs__arrow {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-grey-100, #D9D9D9);
+  color: var(--color-grey-400, #808080);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  outline: none;
+  padding: 0;
+}
+
+.carousel-tabs__arrow:hover:not(:disabled) {
+  background: var(--color-grey-200, #BFBFBF);
+  color: var(--color-grey-900, #292929);
+}
+
+.carousel-tabs__arrow:focus-visible {
+  box-shadow: 0 0 0 3px rgba(27, 100, 152, 0.2);
+}
+
+.carousel-tabs__arrow--disabled,
+.carousel-tabs__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .carousel-tabs {
+    gap: 6px;
+  }
+
+  .carousel-tabs__arrow {
+    width: 28px;
+    height: 28px;
+  }
+}

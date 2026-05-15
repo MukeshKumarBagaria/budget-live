@@ -1,0 +1,687 @@
+/**
+ * InputField Component Styles
+ * Uses CSS variables from index.css for theming
+ */
+
+ :root {
+    /* ── Input Layout ────────────────────────────────────────────────── */
+    --input-height: 44px;
+    --input-width: 350px;
+    --input-radius: 8px;
+    --input-border-width: 1.5px;
+    --input-padding-x: 12px;
+    --input-padding-y: 10px;
+    --input-gap: 8px;
+
+    /* ── Input Typography ────────────────────────────────────────────── */
+    --input-font-size: 14px;
+    --input-font-weight: 400;
+    --input-label-font-size: 16px;
+    --input-label-font-weight: 600;
+    --input-subtext-font-size: 13px;
+
+    /* ── Input Colors - Labels ───────────────────────────────────────── */
+    --input-label-color: var(--color-blue-900);
+    --input-label-required-color: var(--color-red-base);
+    --input-subtext-color: var(--color-grey-400);
+
+    /* ── Input Colors - Backgrounds ──────────────────────────────────── */
+    --input-bg-default: var(--color-text-white-primary);
+    --input-bg-readonly: var(--color-blue-10);
+    --input-bg-error: var(--color-error-light);
+    --input-bg-disabled: var(--color-grey-50);
+
+    /* ── Input Colors - Borders ──────────────────────────────────────── */
+    --input-border-default: var(--color-grey-600);
+    --input-border-focus: var(--color-blue-500);
+    --input-border-error: var(--color-red-base);
+    --input-border-readonly: transparent;
+
+    /* ── Input Colors - Text ─────────────────────────────────────────── */
+    --input-text-color: var(--color-blue-900);
+    --input-placeholder-color: #808080;
+
+    /* ── Input Icons ─────────────────────────────────────────────────── */
+    --input-icon-color: var(--color-grey-400);
+    --input-icon-size: 24px;
+
+    /* ── Number Input Colors ─────────────────────────────────────────── */
+    --number-input-spinner-color: var(--color-grey-400);
+    --number-input-spinner-hover-color: var(--color-blue-500);
+
+        /* ── Radio Button Colors ─────────────────────────────────────────── */
+    --radio-checked-color: var(--color-blue-500);
+    --radio-unchecked-color: var(--color-grey-200);
+    --radio-bg: var(--color-grey-50);
+    --radio-bg-selected: var(--color-blue-25);
+
+    /* ── Dropdown Readonly/Disabled Colors ────────────────────────── */
+    --dropdown-readonly-bg: #F7F7F7;
+    --dropdown-readonly-border: #BFBFBF;
+    --dropdown-readonly-text: var(--input-text-color);
+    --dropdown-readonly-placeholder: #BFBFBF;
+    --dropdown-readonly-icon: #BFBFBF;
+    --dropdown-disabled-bg: var(--color-grey-50);
+    --dropdown-disabled-border: var(--color-grey-400);
+    --dropdown-disabled-text: var(--color-grey-400);
+}
+
+/* Container */
+.input-field-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--input-gap);
+}
+
+/* Label — matches Figma: Body/Base/EN-B */
+.input-field-label,
+.input-field-label.MuiFormLabel-root {
+    font-family: var(--font-sans);
+    font-size: var(--input-label-font-size);
+    font-style: normal;
+    font-weight: var(--input-label-font-weight);
+    line-height: 21px;
+    color: var(--input-label-color);
+}
+
+/* Required asterisk */
+.input-field-required {
+    color: var(--input-label-required-color);
+    margin-left: 4px;
+}
+
+/* Subtext / Helper text */
+.input-field-subtext {
+    font-family: var(--font-sans);
+    font-size: var(--input-subtext-font-size);
+    color: var(--input-subtext-color);
+    line-height: 1.45;
+}
+
+.input-field-subtext--error {
+    color: var(--input-border-error);
+}
+
+/* Placeholder styling for dropdown */
+.input-field-placeholder {
+    color: var(--input-placeholder-color);
+}
+
+/* Icon button styling */
+.input-field-icon-btn {
+    padding: 4px;
+    color: var(--input-icon-color);
+}
+
+.input-field-icon-btn:hover {
+    background-color: transparent;
+}
+
+.input-field-icon {
+    font-size: var(--input-icon-size);
+    color: var(--input-icon-color);
+}
+
+/* Edit button — Figma spec */
+.input-field-edit-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.input-field-edit-btn:hover {
+    opacity: 0.85;
+}
+
+/* Pencil icon circular wrapper — Figma: 20×20, 3px padding, circle, blue-25 bg */
+.input-field-edit-icon-wrap {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    background: var(--color-brand-blue-25, #E5F4FF);
+}
+
+.input-field-edit-icon {
+    font-size: 14px;
+    color: var(--color-brand-blue-500, #1B6498);
+}
+
+.input-field-edit-text {
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    font-weight: 500;
+    color: var(--color-brand-blue-500, #1B6498);
+}
+
+/* Radio group container */
+.input-field-radio-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+/* Radio label styling */
+.input-field-radio-label .MuiFormControlLabel-label {
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    font-weight: 500;
+    color: var(--input-text-color);
+}
+
+/* Radio wrapper - pill style from Figma */
+.input-field-radio-group .MuiFormControlLabel-root {
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--radio-bg);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    gap: 3px;
+}
+
+.input-field-radio-group .MuiFormControlLabel-root:has(.Mui-checked) {
+    background-color: var(--radio-bg-selected);
+}
+
+/* ================================================================== */
+/* CUSTOM DROPDOWN STYLES                                              */
+/* ================================================================== */
+
+/* Wrapper for positioning */
+.dropdown-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Trigger - shared base */
+.dropdown-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--input-height);
+    padding: var(--input-padding-y) var(--input-padding-x);
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    font-weight: var(--input-font-weight);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+/* Trigger - CLOSED state (default grey look) */
+.dropdown-trigger--closed {
+    background-color: var(--color-grey-50, #F2F2F2);
+    border-radius: var(--input-radius);
+    border: var(--input-border-width) solid transparent;
+    color: var(--color-blue-900, #132939);
+}
+
+.dropdown-trigger--closed:hover {
+    border-color: var(--color-blue-500, #1B6498);
+}
+
+.dropdown-trigger--closed .dropdown-trigger__text {
+    font-weight: 600;
+    color: var(--color-blue-900, #132939);
+}
+
+.dropdown-trigger--closed .dropdown-trigger__placeholder {
+    font-weight: 500;
+    font-size: 14px;
+    color: #808080;
+}
+
+.dropdown-trigger--closed .dropdown-trigger__arrow {
+    color: var(--color-blue-800, #17384F);
+}
+
+.dropdown-trigger--closed .dropdown-trigger__icon {
+    color: #808080;
+    font-weight: 500;
+}
+
+/* Trigger - OPEN state (cream bg, yellow-800 borders, flat bottom) */
+.dropdown-trigger--open {
+    background-color: var(--color-yellow-25, #FFF9E5);
+    border-top: 1px solid var(--color-yellow-800, #664E00);
+    border-right: 1px solid var(--color-yellow-800, #664E00);
+    border-left: 1px solid var(--color-yellow-800, #664E00);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    color: var(--color-yellow-800, #664E00);
+}
+
+/* Icons within OPEN state */
+.dropdown-trigger--open .dropdown-trigger__icon {
+    color: var(--color-yellow-800, #664E00);;
+}
+
+.dropdown-trigger--open .dropdown-trigger__arrow,
+.dropdown-trigger--open .dropdown-trigger__clear {
+    color: var(--color-yellow-800, #664E00);
+}
+
+/* Input within OPEN state */
+.dropdown-trigger--open .dropdown-trigger__input {
+    color: var(--color-yellow-800, #664E00);
+    font-weight: 500;
+}
+
+.dropdown-trigger--open .dropdown-trigger__input::placeholder {
+    color: #808080;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.dropdown-trigger--open .dropdown-trigger__text {
+    color: var(--color-yellow-800, #664E00);
+    font-weight: 500;
+}
+
+/* Trigger - READONLY state */
+.dropdown-trigger--readonly {
+    background-color: var(--dropdown-readonly-bg);
+    border-radius: var(--input-radius);
+    border: var(--input-border-width) solid var(--dropdown-readonly-border);
+    color: var(--dropdown-readonly-text);
+    cursor: default;
+}
+
+.dropdown-trigger--readonly .dropdown-trigger__text {
+    color: var(--dropdown-readonly-text);
+    font-weight: 600;
+}
+
+.dropdown-trigger--readonly .dropdown-trigger__placeholder {
+    color: var(--dropdown-readonly-placeholder);
+    font-weight: 500;
+}
+
+.dropdown-trigger--readonly .dropdown-trigger__icon {
+    color: var(--dropdown-readonly-icon);
+}
+
+.dropdown-trigger--readonly .dropdown-trigger__arrow {
+    color: var(--dropdown-readonly-icon);
+}
+
+/* Trigger - DISABLED state (same styling as readonly) */
+.dropdown-trigger--disabled {
+    background-color: #F7F7F7 !important;
+    border-radius: var(--input-radius);
+    border: none !important;
+    color: var(--dropdown-readonly-text);
+    cursor: default !important;
+}
+
+.dropdown-trigger--disabled .dropdown-trigger__text {
+    /* color: var(--input-text-color) !important; */
+    font-weight: 600;
+}
+
+.dropdown-trigger--disabled .dropdown-trigger__text.dropdown-trigger__placeholder {
+    color: #BFBFBF !important;
+    font-weight: 600;
+}
+
+.dropdown-trigger--disabled .dropdown-trigger__icon {
+    color: #BFBFBF !important;
+}
+
+.dropdown-trigger--disabled .dropdown-trigger__arrow {
+    color: #BFBFBF !important;
+}
+
+/* Trigger text */
+.dropdown-trigger__text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-trigger__placeholder {
+    color: var(--input-placeholder-color);
+}
+
+/* Trigger actions (holds clear or arrow) */
+.dropdown-trigger__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* Arrow icon */
+.dropdown-trigger__arrow {
+    flex-shrink: 0;
+    color: var(--dropdown-arrow-color);
+    transition: transform 0.2s ease-in-out;
+}
+
+.dropdown-trigger__arrow--open {
+    transform: rotate(180deg);
+}
+
+/* Search specific styles */
+.dropdown-trigger__icon {
+    color: var(--input-icon-color);
+    margin-right: 8px;
+    flex-shrink: 0;
+    height: 24px;
+    width: 24px;
+}
+
+.dropdown-trigger__input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    outline: none;
+    padding: 0;
+}
+
+.dropdown-trigger__input::placeholder {
+    color: var(--input-placeholder-color);
+}
+
+.dropdown-trigger__clear {
+    color: var(--input-icon-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.dropdown-trigger__clear:hover {
+    color: var(--input-text-color);
+}
+
+/* Dropdown menu panel */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 320px;
+    overflow-y: auto;
+    background-color: var(--color-yellow-25, #FFF9E5);
+    border-right: 1px solid var(--color-yellow-800, #664E00);
+    border-bottom: 1px solid var(--color-yellow-800, #664E00);
+    border-left: 1px solid var(--color-yellow-800, #664E00);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    z-index: 200;
+    box-sizing: border-box;
+}
+
+/* Options list */
+.dropdown-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Individual option */
+.dropdown-menu__item {
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    font-weight: 500;
+    color: var(--color-yellow-800, #664E00);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.dropdown-menu__item:hover {
+    background-color: var(--color-yellow-100, #FFE799);
+}
+
+/* Selected option */
+.dropdown-menu__item--selected {
+    background-color: var(--color-yellow-100, #FFE799);
+}
+
+/* No results state */
+.dropdown-menu__no-results {
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    color: var(--color-yellow-800, #664E00);
+    opacity: 0.7;
+    text-align: center;
+}
+
+/* Multi-select styling */
+.dropdown-menu__item--multi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+}
+
+.dropdown-menu__item-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-menu__add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--color-yellow-800, #664E00);
+    background: transparent;
+    color: var(--color-yellow-800, #664E00);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.dropdown-menu__add-btn:hover {
+    background: var(--color-yellow-50, #FFF3CC);
+}
+
+.dropdown-menu__add-btn--selected {
+    background: var(--color-yellow-800, #664E00);
+    color: #FFFFFF;
+}
+
+.dropdown-menu__add-btn--selected:hover {
+    background: var(--color-yellow-900, #4D3B00);
+}
+
+.dropdown-menu__add-icon {
+    display: block;
+    margin-top: -1px;
+}
+
+
+
+/* ================================================================== */
+/* STATUS CHIP (readonly Active Status display)                         */
+/* ================================================================== */
+
+.input-field-status-display {
+    display: flex;
+    align-items: center;
+}
+
+.input-field-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: var(--input-font-size);
+    font-weight: 600;
+}
+
+/* ================================================================== */
+/* RESPONSIVE — Mobile & Tablet Adjustments                           */
+/* ================================================================== */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    :root {
+        --input-height: 40px;
+        --input-font-size: 13px;
+        --input-label-font-size: 15px;
+        --input-subtext-font-size: 12px;
+        --input-padding-x: 10px;
+    }
+
+    .input-field-label {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .input-field-subtext {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    /* Dropdowns on tablet */
+    .dropdown-trigger {
+        padding: 8px 10px;
+    }
+
+    /* Radio groups */
+    .input-field-radio-group {
+        gap: 12px;
+    }
+
+    .input-field-radio-label {
+        font-size: 13px;
+    }
+
+    /* Textarea */
+    .MuiOutlinedInput-input[multiline="true"] {
+        min-height: 80px;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    :root {
+        --input-height: 38px;
+        --input-font-size: 12px;
+        --input-label-font-size: 14px;
+        --input-subtext-font-size: 11px;
+        --input-padding-x: 8px;
+        --input-padding-y: 8px;
+        --input-icon-size: 20px;
+    }
+
+    .input-field-label {
+        font-size: 14px;
+        line-height: 1.2;
+        margin-bottom: 6px;
+    }
+
+    .input-field-required {
+        font-size: 12px;
+    }
+
+    .input-field-subtext {
+        font-size: 11px;
+        line-height: 1.3;
+        margin-top: 4px;
+    }
+
+    .input-field-subtext--error {
+        line-height: 1.2;
+    }
+
+    /* Dropdown trigger on mobile */
+    .dropdown-trigger {
+        padding: 8px 8px;
+        font-size: 12px;
+    }
+
+    .dropdown-trigger__text {
+        font-size: 12px;
+    }
+
+    .dropdown-trigger__placeholder {
+        font-size: 12px;
+    }
+
+    /* Dropdown menu */
+    .dropdown-menu {
+        max-height: 200px;
+        min-width: 200px;
+    }
+
+    .dropdown-menu__item {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    /* Radio groups - stack vertically */
+    .input-field-radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-field-radio-label {
+        font-size: 12px;
+    }
+
+    /* Form control label (Radio) */
+    .MuiFormControlLabel-root {
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    /* Textarea */
+    .MuiOutlinedInput-input[multiline="true"] {
+        min-height: 70px;
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    /* Status chip */
+    .input-field-status-chip {
+        padding: 4px 12px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    /* Icon button smaller on mobile */
+    .input-field-icon-btn {
+        padding: 3px;
+    }
+
+    /* Edit button */
+    .input-field-edit-icon-wrap {
+        width: 18px;
+        height: 18px;
+        padding: 2px;
+    }
+}

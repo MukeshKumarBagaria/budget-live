@@ -1,0 +1,642 @@
+/**
+ * searchlayout.css
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the Search & Update page (Sprint 2).
+ * Matches the provided screenshot designs.
+ */
+
+/* ================================================================== */
+/* SEARCH PAGE — Root container                                       */
+/* ================================================================== */
+.search-page {
+    max-width: 1099px;
+    margin: 0 auto;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Responsive max-width for larger screens (overhead: 341px at all breakpoints) */
+@media (min-width: 1600px) {
+    .search-page {
+        max-width: 1390px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .search-page {
+        max-width: 1579px;
+    }
+}
+
+/* When sidebar is collapsed, increase max-width to use available space */
+@media (min-width: 1440px) {
+    [data-sidebar-collapsed="true"] .search-page {
+        max-width: 1276px;
+    }
+}
+
+@media (min-width: 1600px) {
+    [data-sidebar-collapsed="true"] .search-page {
+        max-width: 1436px;
+    }
+}
+
+@media (min-width: 1920px) {
+    [data-sidebar-collapsed="true"] .search-page {
+        max-width: 1756px;
+    }
+}
+
+/* ================================================================== */
+/* FILTER SECTION — Top part with search filters                      */
+/* ================================================================== */
+.search-filters {
+    background-color: #ffffff;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--color-blue-600, #1B557E);
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+/* ── Info notification ─────────────────────────────────────────────── */
+.search-filters__info {
+    display: flex;
+    /* align-items: center; */
+    flex-direction: column;
+    gap: 8px;
+    background-color: #E5F4FF;
+    border: 1px solid #309CE8;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-bottom: 40px;
+}
+
+.search-filters__info-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--color-brand-blue-600, #1B557E);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.search-filters__info-text {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-brand-blue-700, #194666);
+    /* margin: 2px 0 0 0; */
+    line-height: 1.5;
+}
+
+/* ── Filter grid ───────────────────────────────────────────────────── */
+.search-filters__grid {
+    display: grid;
+    gap: 40px 32px;
+    margin-bottom: 32px;
+}
+
+/* Dynamic column variants */
+.search-filters__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.search-filters__grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.search-filters__field--full {
+    grid-column: 1 / -1;
+}
+
+.search-filters__field--half {
+    grid-column: span 2;
+}
+
+/* ── Second row (flex — radios + overflow fields inline) ────────────── */
+.search-filters__second-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px 48px;
+    margin-bottom: 24px;
+}
+
+.search-filters__second-row-item {
+    flex: 0 0 auto;
+}
+
+/* ── Radio cell — spans 2 grid columns so radio pills don't wrap ──── */
+.search-filters__radio-cell {
+    grid-column: span 2;
+}
+
+/* ── Filter buttons ────────────────────────────────────────────────── */
+.search-filters__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    /* padding-top: 8px; */
+}
+
+/* ================================================================== */
+/* RESULTS SECTION — Bottom part with table and pagination            */
+/* ================================================================== */
+.search-results {
+    background-color: #ffffff;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--color-blue-600, #1B557E);
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+/* ── Results header ────────────────────────────────────────────────── */
+.search-results__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-results__title-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+}
+
+.search-results__title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--color-brand-blue-900, #132939);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.search-results__count {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: #808080;
+    margin: 2px 0 0 0;
+}
+
+/* ── Global search input ───────────────────────────────────────────── */
+.search-results__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #F5F5F5;
+    border: 1.5px solid #E0E0E0;
+    border-radius: 10px;
+    padding: 0 14px;
+    height: 42px;
+    flex: 1;
+    max-width: 720px;
+    transition: border-color 0.2s ease;
+}
+
+.search-results__search:focus-within {
+    border-color: var(--color-blue-500, #309CE8);
+    background-color: #ffffff;
+}
+
+.search-results__search svg {
+    color: #999;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.search-results__search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-brand-blue-900, #132939);
+    width: 100%;
+    height: 100%;
+}
+
+.search-results__search input::placeholder {
+    color: #808080;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ── Page size selector ────────────────────────────────────────────── */
+.search-results__page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-grey-800, #4A4A4A);
+    flex-shrink: 0;
+}
+
+/* ── Loading and empty states ──────────────────────────────────────── */
+.search-results__loading {
+    padding: 48px;
+    text-align: center;
+    color: #808080;
+    font-family: var(--font-sans);
+    font-size: 14px;
+}
+
+/* ================================================================== */
+/* BADGES — Active Flag and Status                                    */
+/* ================================================================== */
+.search-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Active / Inactive badges */
+.search-badge--active {
+    background-color: #E6F9EE;
+    color: #1A7A3D;
+    border: 1px solid #A3E4BA;
+}
+
+.search-badge--inactive {
+    background-color: #FFF2E6;
+    color: #A85D00;
+    border: 1px solid #FFD19A;
+}
+
+/* Status badges — Create flow */
+.search-badge--status-draft {
+    background-color: #F0F0F0;
+    color: #666666;
+    border: 1px solid #D0D0D0;
+}
+
+.search-badge--status-pending_verification {
+    background-color: #FFF8E1;
+    color: #B8860B;
+    border: 1px solid #FFE082;
+}
+
+.search-badge--status-pending_approval {
+    background-color: #E8F0FE;
+    color: #1A73E8;
+    border: 1px solid #A8C7FA;
+}
+
+.search-badge--status-approved {
+    background-color: #E6F9EE;
+    color: #1A7A3D;
+    border: 1px solid #A3E4BA;
+}
+
+.search-badge--status-returned_creator {
+    background-color: #FFF2E6;
+    color: #A85D00;
+    border: 1px solid #FFD19A;
+}
+
+.search-badge--status-returned_verifier {
+    background-color: #FFF2E6;
+    color: #A85D00;
+    border: 1px solid #FFD19A;
+}
+
+.search-badge--status-rejected {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
+}
+
+/* Status badges — Update flow (teal tones) */
+.search-badge--status-pending_verification_update,
+.search-badge--status-pending_approval_update {
+    background-color: #E0F7FA;
+    color: #0E6068;
+    border: 1px solid #80DEEA;
+}
+
+.search-badge--status-update_approved {
+    background-color: #E6F9EE;
+    color: #1A7A3D;
+    border: 1px solid #A3E4BA;
+}
+
+.search-badge--status-returned_creator_update,
+.search-badge--status-returned_verifier_update {
+    background-color: #FFF2E6;
+    color: #A85D00;
+    border: 1px solid #FFD19A;
+}
+
+/* ================================================================== */
+/* RESPONSIVE                                                         */
+/* ================================================================== */
+
+/* Tablets (1080px and below) */
+@media (max-width: 1080px) {
+    .search-page {
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .search-filters {
+        padding: 16px;
+        margin-bottom: 32px;
+        border-radius:0 0 12px 12px;
+    }
+
+    .search-filters__info {
+        padding: 12px 16px;
+        margin-bottom: 24px;
+    }
+
+    .search-filters__info-title {
+        font-size: 15px;
+    }
+
+    .search-filters__info-text {
+        font-size: 13px;
+    }
+
+    .search-filters__grid {
+        gap: 24px 20px;
+        margin-bottom: 24px;
+    }
+
+    .search-filters__grid--3,
+    .search-filters__grid--4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-filters__radio-cell {
+        grid-column: span 1;
+    }
+
+    .search-filters__actions {
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .search-results {
+        padding: 16px;
+        margin-bottom: 32px;
+        /* border-radius: 12px; */
+    }
+
+    .search-results__title {
+        font-size: 15px;
+    }
+
+    .search-results__count {
+        font-size: 12px;
+    }
+
+    .search-results__search {
+        max-width: 100%;
+        height: 40px;
+        padding: 0 12px;
+        flex: 0 1 auto;
+        min-width: 240px;
+    }
+
+    .search-results__search input {
+        font-size: 12px;
+    }
+
+    .search-results__search input::placeholder {
+        font-size: 12px;
+    }
+
+    .search-results__page-size {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile (768px and below) */
+@media (max-width: 768px) {
+    .search-page {
+        margin: 0;
+        padding: 0 12px;
+    }
+
+    .search-filters {
+        padding: 12px;
+        margin-bottom: 20px;
+        border-radius: 0 0 8px 8px;
+        border-width: 1px;
+    }
+
+    .search-filters__info {
+        padding: 10px 12px;
+        margin-bottom: 16px;
+        gap: 6px;
+    }
+
+    .search-filters__info-title {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .search-filters__info-text {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .search-filters__grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .search-filters__grid--3,
+    .search-filters__grid--4 {
+        grid-template-columns: 1fr;
+    }
+
+    .search-filters__field--full,
+    .search-filters__field--half,
+    .search-filters__radio-cell {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .search-filters__second-row {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .search-filters__second-row-item {
+        width: 100%;
+    }
+
+    .search-filters__actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .search-filters__actions button {
+        width: 100%;
+        height: 40px;
+        font-size: 13px;
+    }
+
+    /* Results section */
+    .search-results {
+        padding: 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .search-results__header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: nowrap;
+    }
+
+    .search-results__title-block {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .search-results__title {
+        font-size: 14px;
+    }
+
+    .search-results__count {
+        font-size: 11px;
+    }
+
+    .search-results__search {
+        width: 100%;
+        max-width: 100%;
+        height: 38px;
+        padding: 0 10px;
+        margin: 0;
+        flex: 1 1 auto;
+    }
+
+    .search-results__search svg {
+        font-size: 16px;
+    }
+
+    .search-results__search input {
+        font-size: 12px;
+    }
+
+    .search-results__search input::placeholder {
+        font-size: 12px;
+        color: #999;
+    }
+
+    .search-results__page-size {
+        width: 100%;
+        font-size: 11px;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+
+    .search-results__page-size span {
+        flex-shrink: 0;
+        margin-left: 4px;
+    }
+
+    .search-results__loading {
+        padding: 32px 16px;
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile (480px and below) */
+@media (max-width: 480px) {
+    .search-page {
+        padding: 0 8px;
+    }
+
+    .search-filters {
+        padding: 10px;
+        margin-bottom: 16px;
+    }
+
+    .search-filters__info {
+        padding: 8px 10px;
+        margin-bottom: 12px;
+    }
+
+    .search-filters__info-title {
+        font-size: 13px;
+    }
+
+    .search-filters__info-text {
+        font-size: 11px;
+    }
+
+    .search-filters__grid {
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .search-filters__actions {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .search-filters__actions button {
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .search-results {
+        padding: 10px;
+        margin-bottom: 16px;
+    }
+
+    .search-results__header {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .search-results__title {
+        font-size: 13px;
+    }
+
+    .search-results__search {
+        height: 36px;
+        padding: 0 8px;
+    }
+
+    .search-results__search svg {
+        font-size: 14px;
+    }
+
+    .search-results__search input,
+    .search-results__search input::placeholder {
+        font-size: 11px;
+    }
+
+    .search-results__page-size {
+        font-size: 10px;
+    }
+
+    .search-badge {
+        font-size: 11px;
+        padding: 3px 10px;
+    }
+}

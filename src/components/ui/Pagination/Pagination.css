@@ -1,0 +1,70 @@
+.app-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.app-pagination__nav.MuiButton-root {
+    min-width: 98px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-grey-100, #E5E7EB);
+    background: #ffffff;
+    color: var(--color-grey-500, #6B7280);
+    text-transform: none;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.app-pagination__nav.MuiButton-root:hover {
+    border: 1px solid var(--color-grey-100, #E5E7EB);
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.app-pagination__pages .MuiPagination-ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.app-pagination__page.MuiPaginationItem-root {
+    min-width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid #d8d8d8;
+    background: #ffffff;
+    color: var(--color-grey-500, #6B7280);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.app-pagination__page.MuiPaginationItem-root:hover {
+    background: #ffffff;
+}
+
+.app-pagination__page.Mui-selected {
+    border-color: #f2c100;
+    background: linear-gradient(180deg, #ffd54d 0%, var(--color-yellow-500, #F59E0B) 100%);
+    color: var(--color-grey-900, #111827);
+    font-weight: 700;
+    box-shadow: 0 8px 14px rgba(255, 195, 0, 0.22);
+}
+
+.app-pagination__page.MuiPaginationItem-ellipsis {
+    color: var(--color-grey-400, #9CA3AF);
+    border: none;
+}
+
+@media (max-width: 720px) {
+    .app-pagination {
+        justify-content: center;
+    }
+}

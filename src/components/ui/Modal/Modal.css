@@ -1,0 +1,218 @@
+/**
+ * Modal.css
+ * ─────────────────────────────────────────────────────────────────
+ * Styles for the reusable Modal component.
+ * Uses CSS variables from index.css / button.css for theming.
+ */
+
+/* ── Backdrop ──────────────────────────────────────────────────── */
+.modal__backdrop {
+    background-color: rgba(19, 41, 57, 0.55) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* ── Paper (dialog card) ───────────────────────────────────────── */
+.modal__paper {
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(19, 41, 57, 0.18), 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+/* ── Content wrapper ───────────────────────────────────────────── */
+.modal__content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px;
+}
+
+.modal__header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    margin: 5px 0;
+}
+
+/* ── Icon ring (pulsing halo) ──────────────────────────────────── */
+.modal__icon-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: modalIconPulse 2.4s ease-in-out infinite;
+}
+
+.modal__icon-ring--success {
+    background-color: var(--color-green-50, #BDF0A8);
+}
+.modal__icon-ring--error {
+    background-color: var(--color-red-50, #FDF6F6);
+}
+.modal__icon-ring--warning {
+    background-color: var(--color-yellow-50, #FFF3B3);
+}
+.modal__icon-ring--info {
+    background-color: var(--color-blue-50, #B3D9F0);
+}
+
+@keyframes modalIconPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.08); opacity: 0.85; }
+}
+
+/* ── Icon inner ────────────────────────────────────────────────── */
+.modal__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.modal__icon--success {
+    background-color: var(--color-green-100, #BDF0A8);
+    color: var(--color-green-base, #358217);
+}
+.modal__icon--error {
+    background-color: var(--color-red-100, #FDF6F6);
+    color: var(--color-red-base, #B8141D);
+}
+.modal__icon--warning {
+    background-color: var(--color-yellow-100, #FFF3B3);
+    color: var(--color-yellow-700, #8A6D0F);
+}
+.modal__icon--info {
+    background-color: var(--color-blue-100, #B3D9F0);
+    color: var(--color-blue-400, #1D81C9);
+}
+
+/* ── Title group ───────────────────────────────────────────────── */
+.modal__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 2px;
+    min-width: 0;
+}
+
+.modal__title {
+    font-family: var(--font-sans, 'Noto Sans', sans-serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+    color: var(--color-text-dark-primary, #262626);
+    margin: 0;
+    word-break: break-word;
+}
+
+.modal__description {
+    font-family: var(--font-sans, 'Noto Sans', sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    color: var(--color-text-dark-secondary, #808080);
+    margin: 0;
+    word-break: break-word;
+}
+
+/* ── Close button ──────────────────────────────────────────────── */
+.modal__close {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--color-grey-300, #999999);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    padding: 0;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.modal__close:hover {
+    background-color: var(--color-grey-50, #F2F2F2);
+    color: var(--color-grey-600, #4D4D4D);
+}
+
+/* ── Body ──────────────────────────────────────────────────────── */
+.modal__body {
+    padding: 0 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ── Divider — indented on both sides ──────────────────────────── */
+.modal__divider {
+height: 1px;
+margin: 0 20px;
+background: repeating-linear-gradient(
+  to right,
+  #D9D9D9 0,
+  #D9D9D9 6px,
+  transparent 6px,
+  transparent 12px
+);
+
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal__footer--with-divider {
+    padding-top: 38px;
+}
+
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .modal__header {
+        padding: 20px 18px 16px;
+    }
+
+    .modal__body {
+        padding: 0 18px 14px;
+    }
+
+    .modal__footer {
+        padding: 14px 18px 18px;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .modal__footer .MuiButtonBase-root {
+        width: 100%;
+    }
+}

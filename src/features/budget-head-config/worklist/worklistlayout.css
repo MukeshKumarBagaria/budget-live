@@ -1,0 +1,172 @@
+.worklist-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 0 28px;
+    max-width: 1099px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Responsive max-width for larger screens (overhead: 341px at all breakpoints) */
+@media (min-width: 1600px) {
+    .worklist-page {
+        max-width: 1390px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .worklist-page {
+        max-width: 1579px;
+    }
+}
+
+/* When sidebar is collapsed, increase max-width to use available space */
+@media (min-width: 1440px) {
+    [data-sidebar-collapsed="true"] .worklist-page {
+        max-width: 1276px;
+    }
+}
+
+@media (min-width: 1600px) {
+    [data-sidebar-collapsed="true"] .worklist-page {
+        max-width: 1436px;
+    }
+}
+
+@media (min-width: 1920px) {
+    [data-sidebar-collapsed="true"] .worklist-page {
+        max-width: 1756px;
+    }
+}
+
+.worklist-page__top-strip {
+    height: 6px;
+    margin: -24px -24px 0;
+    background: linear-gradient(90deg, var(--color-blue-300) 0%, var(--color-blue-500) 100%);
+}
+
+.worklist-page__section {
+    border: 1.5px solid rgba(27, 100, 152, 0.55);
+    border-radius: 0 0 8px 8px;
+    overflow: visible;
+    background: #ffffff;
+    box-shadow: 0 18px 32px rgba(19, 41, 57, 0.08);
+}
+
+.worklist-page__panel {
+    padding: 26px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.worklist-page__table-wrap {
+    padding-top: 8px;
+}
+
+.worklist-page__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.worklist-page__status--approved {
+    color: #2b6d18;
+    background: #e4f8db;
+    border: 1px solid #98df76;
+}
+
+.worklist-page__status--rejected {
+    color: #8c1f26;
+    background: #ffe6e8;
+    border: 1px solid #ff9ea4;
+}
+
+.data-table__table th,
+.data-table__table td {
+    text-align: center;
+}
+
+.worklist-page__table-wrap .data-table__table tbody td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.worklist-page__table-wrap .data-table__table tbody td:first-child {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-grey-800);
+}
+
+.worklist-page__table-wrap .data-table__table tbody td:nth-child(2) {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .worklist-page__panel {
+        padding: 22px 18px 22px;
+    }
+}
+
+
+/* Status tones for numeric status codes */
+.worklist-page__status--draft {
+    color: #4d4d4d;
+    background: #f2f2f2;
+    border: 1px solid #d9d9d9;
+}
+
+/* Create-flow: pending verification / pending approval */
+.worklist-page__status--pending_verification,
+.worklist-page__status--pending_approval {
+    color: #8a6d0f;
+    background: #fff5d6;
+    border: 1px solid #f2cc5d;
+}
+
+/* Update-flow: pending verification / pending approval (teal) */
+.worklist-page__status--pending_verification_update,
+.worklist-page__status--pending_approval_update {
+    color: #0e6068;
+    background: #e0f7fa;
+    border: 1px solid #80deea;
+}
+
+/* Update-flow: approved */
+.worklist-page__status--update_approved {
+    color: #2b6d18;
+    background: #e4f8db;
+    border: 1px solid #98df76;
+}
+ 
+.worklist-page__status--returned_creator,
+.worklist-page__status--returned_verifier {
+    color: #7f3e00;
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+}
+
+/* Update-flow: returned to creator / returned to verifier */
+.worklist-page__status--returned_creator_update,
+.worklist-page__status--returned_verifier_update {
+    color: #7f3e00;
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+}
+ 
+/* Pending card subtext */
+.worklist-stats__sublabel {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.75;
+    margin-top: 4px;
+    line-height: 1.35;
+}

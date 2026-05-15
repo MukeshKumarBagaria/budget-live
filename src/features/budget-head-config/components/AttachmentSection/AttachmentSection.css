@@ -1,0 +1,629 @@
+/**
+ * AttachmentSection.css
+ * src/features/budget-head-config/components/AttachmentSection/AttachmentSection.css
+ */
+
+/* ── Root wrapper ─────────────────────────────────────────────────── */
+.attachment-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* TAB BAR                                                           */
+/* ══════════════════════════════════════════════════════════════════ */
+.attachment-tabs {
+    display: flex;
+    gap: 0;
+    flex-wrap: nowrap;
+    width: fit-content;
+}
+
+.attachment-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid #D9D9D9;
+    background: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: #4D4D4D;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    margin-left: -1px;
+}
+
+.attachment-tab:first-child {
+    margin-left: 0;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.attachment-tab:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.attachment-tab:hover:not(.attachment-tab--active):not(:disabled) {
+    background: #F6FAFD;
+    color: var(--color-blue-500, #1B6498);
+}
+
+.attachment-tab--active {
+    background: #F6FAFD;
+    color: var(--color-blue-500, #1B6498);
+    border-color: var(--color-blue-500, #1B6498);
+    z-index: 1;
+}
+
+.attachment-tab--active:hover {
+    background: #E5F4FF;
+    border-color: var(--color-blue-600, #155480);
+    color: var(--color-blue-600, #155480);
+}
+
+.attachment-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.attachment-tab svg,
+.attachment-tab .attachment-tab__icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* UPLOAD FILE TAB                                                   */
+/* ══════════════════════════════════════════════════════════════════ */
+.upload-tab {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 21px;
+    align-items: start;
+}
+
+/* ── Drag-drop zone ─────────────────────────────────────────────── */
+.dropzone {
+    min-height: 112px;
+    border: 1px dashed var(--color-blue-500, #1B6498);
+    border-radius: 16px;
+    background: #F6FAFD;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 25px;
+    position: relative;
+    user-select: none;
+    text-align: center;
+}
+
+.dropzone:hover,
+.dropzone--over {
+    border-color: var(--color-blue-500, #1B6498);
+    background: #EAF5FE;
+}
+
+.dropzone__icon-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dropzone__icon-row svg {
+    font-size: 20px;
+    color: var(--color-blue-800, #17384F);
+}
+
+.dropzone__label {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-blue-800, #17384F);
+    pointer-events: none;
+    line-height: 24px;
+}
+
+.dropzone__sublabel {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-blue-700, #1A4666);
+    pointer-events: none;
+}
+
+/* FIX #3: hidden input is display:none — drag events go to the div */
+.dropzone__input {
+    display: none;
+}
+
+/* ── Upload side buttons ────────────────────────────────────────── */
+.upload-tab__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Pending file states area ───────────────────────────────────── */
+.pending-file-area {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #E6E6E6;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.pending-file-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    position: relative;
+}
+
+.pending-file-row+.pending-file-row {
+    border-top: 1px solid #F2F2F2;
+}
+
+.pending-file-row__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.pending-file-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+}
+
+.pending-file-row__icon {
+    font-size: 20px;
+    color: var(--color-blue-400, #1D81C9);
+    flex-shrink: 0;
+}
+
+.pending-file-row__name {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: #132939;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pending-file-row__size {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #5F6F82;
+}
+
+.pending-file-row__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.pending-file-row__progress-top {
+    display: flex;
+    flex: 1 1 220px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pending-file-row__progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.pending-file-row__progress-text {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: #808080;
+}
+
+.pending-file-row__progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: #E6E6E6;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.pending-file-row__button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pending-file-row__error-row {
+    justify-content: space-between;
+}
+
+.pending-file-row__actions {
+    justify-content: space-between;
+}
+
+.pending-file-row__icon-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pending-file-row__icon-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5F6F82;
+    font-size: 20px;
+    transition: color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.pending-file-row__icon-btn:hover {
+    color: #1B6498;
+}
+
+.pending-file-row__icon-btn--delete:hover {
+    color: #B8141D;
+}
+
+.pending-file-row__action-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pending-file-row__status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #EAF5FE;
+    color: #155480;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pending-file-row__progress-bar {
+    height: 100%;
+    background: var(--color-green-200, #7AE052);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+}
+
+.pending-file-row__cancel {
+    background: none;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #BFBFBF;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+    border-radius: 50%;
+}
+
+.pending-file-row__cancel:hover {
+    color: var(--color-red-base, #B8141D);
+}
+
+.pending-file-row__error-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1.5px solid var(--color-red-base, #B8141D);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-red-base, #B8141D);
+    background: #FDF6F6;
+    flex-shrink: 0;
+}
+
+.pending-file-row__error-badge svg {
+    font-size: 14px;
+}
+
+.pending-file-row__size {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: #808080;
+    flex-shrink: 0;
+}
+
+.pending-file-row__delete-icon {
+    background: none;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #BFBFBF;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: color 0.15s;
+}
+
+.pending-file-row__delete-icon:hover {
+    color: var(--color-red-base, #B8141D);
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* ATTACH URL TAB                                                    */
+/* ══════════════════════════════════════════════════════════════════ */
+.url-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.url-tab__hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #F6FAFD;
+    border-radius: 8px;
+    border: 1px solid #A3D3F5;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #1A4666;
+    line-height: 1.5;
+}
+
+.url-tab__hint-icon {
+    font-size: 16px;
+    color: var(--color-blue-400, #1D81C9);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* FIX #7: align-items:end + reserve space under URL for error text */
+.url-tab__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.url-tab__field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.url-tab__label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-blue-900, #132939);
+}
+
+.url-tab__required {
+    color: var(--color-red-base, #B8141D);
+    margin-left: 3px;
+}
+
+.url-tab__input {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1.5px solid #BFBFBF;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: #262626;
+    background: #fff;
+    transition: border-color 0.15s ease;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.url-tab__input:focus {
+    outline: none;
+    border-color: var(--color-blue-500, #1B6498);
+}
+
+.url-tab__input::placeholder {
+    color: #BFBFBF;
+}
+
+.url-tab__input--error {
+    border-color: var(--color-red-base, #B8141D);
+    background: #FDF6F6;
+}
+
+/* FIX #7: always reserve 20px below URL input (error text height)
+   so the button col doesn't jump when error appears/disappears      */
+.url-tab__error-reserve {
+    min-height: 20px;
+    font-size: 11px;
+    color: var(--color-red-base, #B8141D);
+    margin-top: 2px;
+    line-height: 20px;
+}
+
+/* FIX #7: button wrapper — sits at bottom of its grid cell.
+   We add a matching 20px bottom margin so when the URL field grows
+   (error text), the button tracks to the same baseline as the inputs */
+.url-tab__btn-wrap {
+    display: flex;
+    align-items: flex-end;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* ATTACHMENT TABLE                                                  */
+/* ══════════════════════════════════════════════════════════════════ */
+.attachment-table-wrap {
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    border: 1.5px solid #BFBFBF;
+}
+
+.att-filename-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.att-filename-cell__icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.att-filename-cell__icon--file {
+    color: var(--color-blue-400, #1D81C9);
+}
+
+.att-filename-cell__icon--url {
+    color: var(--color-blue-500, #1B6498);
+}
+
+.att-filename-cell__name {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #262626;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+}
+
+.att-filename-cell__size {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: #808080;
+    flex-shrink: 0;
+}
+
+.att-filename-cell__url-tag {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-blue-500, #1B6498);
+    background: #E5F4FF;
+    border-radius: 4px;
+    padding: 1px 6px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.att-action-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* VIEW MODAL                                                        */
+/* ══════════════════════════════════════════════════════════════════ */
+.att-preview-iframe {
+    width: 100%;
+    height: 60vh;
+    border: none;
+    border-radius: 4px;
+    background: #F2F2F2;
+}
+
+.att-preview-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #808080;
+    font-family: var(--font-sans);
+}
+
+.att-preview-fallback__icon {
+    font-size: 48px;
+    color: #D9D9D9;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* RESPONSIVE                                                        */
+/* ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .upload-tab {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-tab__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .url-tab__fields {
+        grid-template-columns: 1fr;
+    }
+
+    .url-tab__btn-wrap {
+        margin-bottom: 0;
+    }
+
+    .att-filename-cell__name {
+        max-width: 140px;
+    }
+
+    .pending-file-row__progress-bar-wrap {
+        width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .attachment-tab {
+        font-size: 13px;
+        padding: 0 12px;
+    }
+
+    .att-action-cell {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-end;
+    }
+}

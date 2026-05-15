@@ -1,0 +1,192 @@
+.worklist-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.worklist-filters__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.worklist-filters__search {
+    width: min(100%, 219px);
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid var(--color-grey-100);
+    border-radius: 12px;
+    padding: 0 14px;
+    background: #ffffff;
+    color: var(--color-grey-400);
+}
+
+.worklist-filters__search svg {
+    font-size: 1.2rem;
+}
+
+.worklist-filters__search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-dark-primary);
+}
+
+.worklist-filters__actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.worklist-filters__status-field {
+    width: 260px;
+}
+
+.worklist-filters__status-field .input-field-container {
+    gap: 0;
+}
+
+.worklist-filters__status-field .dropdown-trigger {
+    height: 44px;
+    /* border-radius: 12px; */
+    padding: 0 14px;
+}
+
+.worklist-filters__status-field .dropdown-trigger--closed {
+    background: #fffaf0;
+    border: 1.5px solid #f0d27a;
+    color: #8a6d0f;
+}
+
+.worklist-filters__status-field .dropdown-trigger--closed .dropdown-trigger__text,
+.worklist-filters__status-field .dropdown-trigger--open .dropdown-trigger__text,
+.worklist-filters__status-field .dropdown-trigger__input {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.worklist-filters__status-field .dropdown-trigger__icon {
+    display: none;
+}
+
+.worklist-filters__status-field .dropdown-trigger__placeholder,
+.worklist-filters__status-field .dropdown-trigger__arrow,
+.worklist-filters__status-field .dropdown-trigger__clear {
+    color: #8a6d0f;
+}
+
+.worklist-filters__status-field .dropdown-menu {
+    width: 100%;
+    min-width: 260px;
+    max-width: 320px;
+    z-index: 320;
+    box-shadow: 0 14px 28px rgba(19, 41, 57, 0.14);
+}
+
+.worklist-filters__status-field .dropdown-menu__list {
+    gap: 4px;
+}
+
+.worklist-filters__status-field .dropdown-menu__item,
+.worklist-filters__status-field .dropdown-menu__no-results {
+    white-space: normal;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.worklist-date-field {
+    position: relative;
+    min-width: 148px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #f0d27a;
+    background: #fffaf0;
+    color: #8a6d0f;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    overflow: hidden;
+}
+
+.worklist-date-field__icon,
+.worklist-date-field__chevron {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.worklist-date-field__text {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.worklist-date-field__text--filled {
+    color: var(--color-grey-900);
+}
+
+.worklist-date-field input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.worklist-date-field input::-webkit-calendar-picker-indicator {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.worklist-filters__row--footer {
+    align-items: center;
+}
+
+.worklist-filters__page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark-primary);
+}
+
+@media (max-width: 880px) {
+    .worklist-filters__row,
+    .worklist-filters__actions {
+        width: 100%;
+    }
+
+    .worklist-filters__actions {
+        justify-content: flex-start;
+    }
+
+    .worklist-filters__search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .worklist-date-field,
+    .worklist-filters__status-field,
+    .worklist-filters__actions > .MuiButton-root,
+    .worklist-filters__row--footer > .MuiButton-root {
+        width: 100%;
+    }
+
+    .worklist-filters__page-size {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

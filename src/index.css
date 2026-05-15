@@ -1,0 +1,206 @@
+/* index.css */
+
+@import "tailwindcss";
+   /* @import "@ifmis-ng/shared/tailwind-preset";
+   @import "@ifmis-ng/shared/styles"; */
+
+   @source "../**/*.{js,jsx,ts,tsx}";
+@source "../../library/**/*.{js,jsx,ts,tsx}";
+
+/* ── Fonts ───────────────────────────────────────────────────────── */
+/* Loaded here (not in JS) so the consumer's bundler resolves        */
+/* @fontsource from their own node_modules correctly                 */
+@import '@fontsource/noto-sans/400.css';
+@import '@fontsource/noto-sans/500.css';
+@import '@fontsource/noto-sans/600.css';
+@import '@fontsource/noto-sans/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+:root {
+    /* ── Global Font ─────────────────────────────────────────────────── */
+    --font-sans: "Noto Sans", sans-serif;
+}
+
+/* Universal Noto Sans — every element (incl. tables, inputs, buttons,
+   td/th cells, and "monospace" content like code/font-mono utilities)
+   uses the same font. Numbers/budget heads still align nicely because
+   Noto Sans has consistent digit widths. */
+html,
+body,
+table,
+input,
+textarea,
+select,
+button,
+code,
+pre,
+kbd,
+samp,
+.font-mono,
+.font-numeric {
+    font-family: var(--font-sans) !important;
+}
+
+input,
+textarea,
+select {
+    background-color: transparent;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px white inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+
+
+@theme {
+/* ── Blue (Primary) ──────────────────────────────────────
+   * Usage: bg-blue-500, text-blue-300, border-blue-200 ...
+   */
+  --color-blue-10:  #F6FAFD;
+  --color-blue-25:  #E5F4FF;
+  --color-blue-50:  #CDEAFE;
+  --color-blue-100: #A3D3F5;
+  --color-blue-200: #71BDF4;
+  --color-blue-300: #309CE8;
+  --color-blue-400: #1D81C9;
+  --color-blue-500: #1B6498;  /* Base */
+  --color-blue-600: #1B557E;
+  --color-blue-700: #1A4666;
+  --color-blue-800: #17384F;
+  --color-blue-900: #132939;
+  --color-blue-950: #0E1B25;
+ 
+  /* ── Yellow (Accent) ─────────────────────────────────────
+   * Usage: bg-yellow-500, text-yellow-700 ...
+   */
+  --color-yellow-25:  #FFF9E5;
+  --color-yellow-50:  #FFF3CC;
+  --color-yellow-100: #FFE799;
+  --color-yellow-200: #FFDB66;
+  --color-yellow-300: #FFCF33;
+  --color-yellow-400: #FFC91A;
+  --color-yellow-500: #FFC300;  /* Base */
+  --color-yellow-600: #DAA90B;
+  --color-yellow-700: #8A6D0F;
+  --color-yellow-800: #664E00;
+  --color-yellow-900: #4D3B00;
+  --color-yellow-950: #332700;
+ 
+  /* ── Green (Submit for Approval) ─────────────────────────
+   * Usage: bg-green-base, text-green-700 ...
+   */
+  --color-green-base: #358217;
+  --color-green-50:   #DEF7D4;
+  --color-green-100:  #BDF0A8;
+  --color-green-200:  #7AE052;
+  --color-green-300:  #59D926;
+  --color-green-400:  #358217;
+  --color-green-500:  #2C6C13;
+  --color-green-600:  #24570F;
+  --color-green-700:  #1B410B;
+  --color-green-800:  #122B08;
+ 
+  /* ── Red (Close / Reject) ────────────────────────────────
+   * Usage: bg-red-base, text-red-700 ...
+   */
+  --color-red-base: #B8141D;
+  --color-red-50:   #F7D4D5;
+  --color-red-100:  #F0A8AC;
+  --color-red-200:  #E87D82;
+  --color-red-300:  #E05259;
+  --color-red-400:  #D9262F;
+  --color-red-500:  #B8141D;
+  --color-red-600:  #6C1318;
+  --color-red-700:  #570F13;
+  --color-red-800:  #410B0E;
+  --color-red-900:  #2B0809;
+ 
+  /* ── Orange (Reset) ──────────────────────────────────────
+   * Usage: bg-orange-base, text-orange-600 ...
+   */
+  --color-orange-base: #FF6A00;
+  --color-orange-50:   #FFF0E5;
+  --color-orange-100:  #FFE1CC;
+  --color-orange-200:  #FFC399;
+  --color-orange-300:  #FFA666;
+  --color-orange-400:  #FF8833;
+  --color-orange-500:  #FF6A00;
+  --color-orange-600:  #662A00;
+  --color-orange-700:  #4C2000;
+ 
+  /* ── Grey (Neutral / Disabled) ───────────────────────────
+   * Usage: bg-grey-100, text-grey-500 ...
+   */
+  --color-grey-0:   #2E2E2E;
+  --color-grey-25:  #F7F7F7;
+  --color-grey-50:  #F2F2F2;
+  --color-grey-100: #D9D9D9;
+  --color-grey-200: #BFBFBF;
+  --color-grey-300: #999999;
+  --color-grey-400: #808080;
+  --color-grey-500: #666666;
+  --color-grey-600: #4D4D4D;
+  --color-grey-700: #404040;
+  --color-grey-800: #333333;
+  --color-grey-900: #292929;
+  --color-grey-950: #1F1F1F;
+ 
+  /* ── Semantic shortcuts ───────────────────────────────────
+   * Usage: bg-primary, text-success, border-error ...
+   */
+  --color-primary:       #1B6498;
+  --color-primary-hover: #1B557E;
+  --color-primary-light: #CDEAFE;
+  --color-success:       #358217;
+  --color-warning:       #FFC300;
+  --color-error:         #B8141D;
+  --color-error-light:   #FDF6F7;
+  --color-info:          #309CE8;
+  --color-disabled:      #999999;
+  --color-border:        #BFBFBF;
+ 
+  /* ── Text semantic ────────────────────────────────────────
+   * Usage: text-on-dark, text-body, text-muted ...
+   * Also available as: text-white-primary, text-dark-primary ...
+   */
+  --color-on-dark:           #FFFFFF;
+  --color-on-dark-muted:     #E6E6E6;
+  --color-body:              #262626;
+  --color-muted:             #808080;
+  
+  --color-text-white-primary:   #FFFFFF;
+  --color-text-white-secondary: #E6E6E6;
+  --color-text-dark-primary:    #262626;
+  --color-text-dark-secondary:  #808080;
+
+  --font-family-sans: "Noto Sans", "Inter", "Roboto", sans-serif;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+
+  /* ── shadcn/ui token bridge (used by ported budget-expenditure components) ── */
+  --color-background:           #ffffff;
+  --color-foreground:            #0f172a;
+  --color-card:                  #ffffff;
+  --color-card-foreground:       #0f172a;
+  --color-popover:               #ffffff;
+  --color-popover-foreground:    #0f172a;
+  --color-primary-foreground:    #ffffff;
+  --color-secondary:             #f1f5f9;
+  --color-secondary-foreground:  #0f172a;
+  --color-muted:                 #f1f5f9;
+  --color-muted-foreground:      #64748b;
+  --color-accent:                #f1f5f9;
+  --color-accent-foreground:     #0f172a;
+  --color-destructive:           #ef4444;
+  --color-destructive-foreground:#ffffff;
+  --color-input:                 #e2e8f0;
+  --color-ring:                  #3b82f6;
+  --color-ring-offset-background:#ffffff;
+  --font-numeric: "Noto Sans", monospace;
+}

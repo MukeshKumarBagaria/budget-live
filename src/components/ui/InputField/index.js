@@ -1,0 +1,1 @@
+export { default as InputField, INPUT_TYPES } from './InputField';

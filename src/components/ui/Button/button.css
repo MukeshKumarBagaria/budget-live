@@ -1,0 +1,215 @@
+/* ================================================================== */
+/* Button Component Tokens                                             */
+/* ================================================================== */
+/*                                                                     */
+/* ── Size table ─────────────────────────────────────────────────── */
+/*                                                                     */
+/*  size │  h   │  p (y/x)  │ gap │ font │  lh  │ icon │  minW      */
+/*  ─────┼──────┼───────────┼─────┼──────┼──────┼──────┼─────────   */
+/*  xs   │ 29px │  4 /  8   │  4  │ 14px │ 21px │ 20px │  auto      */
+/*  sm   │ 36px │  8 / 16   │  6  │ 14px │ 21px │ 20px │  auto      */
+/*  md   │ 48px │ 12 / 24   │  6  │ 16px │ 24px │ 24px │ 140px ←DEF */
+/*  lg   │ 56px │ 16 / 32   │  6  │ 18px │ 27px │ 28px │ 160px      */
+/*                                                                     */
+/* ── 5 states ───────────────────────────────────────────────────── */
+/*   1. default  · 2. hover  · 3. pressed  · 4. disabled  · 5. focus */
+/* ================================================================== */
+
+:root {
+    /* ── Shared across ALL sizes ─────────────────────────────────── */
+    --btn-radius: 8px;
+    --btn-border-width: 1.5px;
+    --btn-font-family: var(--font-sans, 'Noto Sans', sans-serif);
+    --btn-font-weight: 600;
+
+    /* Focus ring — same for all variants and all sizes */
+    --btn-focus-ring-color: #A3D3F5;
+
+    /* ── xs — compact: table cells, filter bars, toolbars ────────── */
+    --btn-xs-height: 29px;
+    --btn-xs-min-width: auto;
+    --btn-xs-padding-y: 4px;
+    --btn-xs-padding-x: 8px;
+    --btn-xs-gap: 4px;
+    --btn-xs-font-size: 14px;
+    --btn-xs-line-height: 21px;
+    --btn-xs-icon-size: 20px;
+
+    /* ── sm ───────────────────────────────────────────────────────── */
+    --btn-sm-height: 36px;
+    --btn-sm-min-width: auto;
+    --btn-sm-padding-y: 8px;
+    --btn-sm-padding-x: 16px;
+    --btn-sm-gap: 6px;
+    --btn-sm-font-size: 14px;
+    --btn-sm-line-height: 21px;
+    --btn-sm-icon-size: 20px;
+
+    /* ── md (DEFAULT) ─────────────────────────────────────────────── */
+    --btn-md-height: 48px;
+    --btn-md-min-width: 140px;
+    /* collapses to auto on mobile       */
+    --btn-md-padding-y: 12px;
+    --btn-md-padding-x: 24px;
+    --btn-md-gap: 6px;
+    --btn-md-font-size: 16px;
+    --btn-md-line-height: 24px;
+    --btn-md-icon-size: 24px;
+
+    /* ── lg ───────────────────────────────────────────────────────── */
+    --btn-lg-height: 56px;
+    --btn-lg-min-width: 160px;
+    --btn-lg-padding-y: 16px;
+    --btn-lg-padding-x: 32px;
+    --btn-lg-gap: 6px;
+    --btn-lg-font-size: 18px;
+    --btn-lg-line-height: 27px;
+    --btn-lg-icon-size: 28px;
+
+
+    /* ══════════════════════════════════════════════════════════════ */
+    /* VARIANT COLOUR TOKENS                                         */
+    /* Each variant has: bg · text · border · hover · pressed        */
+    /* ══════════════════════════════════════════════════════════════ */
+
+    /* ── Primary — solid blue ────────────────────────────────────── */
+    --btn-primary-bg: #1B6498;
+    --btn-primary-text: #FFFFFF;
+    --btn-primary-border: none;
+    --btn-primary-hover-bg: #1D81C9;
+    --btn-primary-hover-text: #FFFFFF;
+    --btn-primary-pressed-bg: #1B557E;
+    --btn-primary-pressed-text: #FFFFFF;
+
+    /* ── Secondary — outlined blue ───────────────────────────────── */
+    --btn-secondary-bg: transparent;
+    --btn-secondary-text: #1B6498;
+    --btn-secondary-border: 1.5px solid #1B6498;
+    --btn-secondary-hover-bg: transparent;
+    --btn-secondary-hover-text: #1B6498;
+    --btn-secondary-hover-border: 1.5px solid #1D81C9;
+    --btn-secondary-pressed-bg: #E5F4FF;
+    --btn-secondary-pressed-text: #1B6498;
+    --btn-secondary-pressed-border: 1.5px solid #1B557E;
+
+    /* ── Reset — outlined dark ───────────────────────────────────── */
+    --btn-reset-bg: transparent;
+    --btn-reset-text: #404040;
+    --btn-reset-border: 1.5px solid #404040;
+    --btn-reset-hover-bg: transparent;
+    --btn-reset-hover-text: #404040;
+    --btn-reset-hover-border: 1.5px solid #999999;
+    --btn-reset-pressed-bg: #F2F2F2;
+    --btn-reset-pressed-text: #404040;
+    --btn-reset-pressed-border: 1.5px solid #404040;
+
+    /* ── Muted — soft grey button ───────────────────────────── */
+    --btn-muted-bg: #D9D9D9;
+    --btn-muted-text: #262626;
+    --btn-muted-border: 1.5px solid transparent;
+    --btn-muted-hover-bg: #E6E6E6;
+    --btn-muted-hover-text: #262626;
+    --btn-muted-pressed-bg: #C7C7C7;
+    --btn-muted-pressed-text: #262626;
+
+    /* ── Return — solid yellow ───────────────────────────────────── */
+    --btn-return-bg: #FFDB66;
+    --btn-return-text: #664E00;
+    --btn-return-border: none;
+    --btn-return-hover-bg: #FFE799;
+    --btn-return-hover-text: 664E00;
+    --btn-return-pressed-bg: #FFCF33;
+    --btn-return-pressed-text: #664E00;
+
+    /* ── Draft — solid green ─────────────────────────────────────── */
+    --btn-draft-bg: #BDF0A8;
+    --btn-draft-text: #1B410B;
+    --btn-draft-border: none;
+    --btn-draft-hover-bg: #DEF7D4;
+    --btn-draft-hover-text: #1B410B;
+    --btn-draft-pressed-bg: #9BE87D;
+    --btn-draft-pressed-text: #1B410B;
+
+    /* ── Hold — solid orange ─────────────────────────────────────── */
+    --btn-hold-bg: #FFC399;
+    --btn-hold-text: #4C2000;
+    --btn-hold-border: none;
+    --btn-hold-hover-bg: #FFE1CC;
+    --btn-hold-hover-text: #4C2000;
+    --btn-hold-pressed-bg: #FFA666;
+    --btn-hold-pressed-text: #4C2000;
+
+    /* ── Close — outlined red ────────────────────────────────────── */
+    --btn-close-bg: transparent;
+    --btn-close-text: #B8141D;
+    --btn-close-border: 1.5px solid #B8141D;
+    --btn-close-hover-bg: transparent;
+    --btn-close-hover-text: #B8141D;
+    --btn-close-hover-border: 1.5px solid #E05259;
+    --btn-close-pressed-bg: transparent;
+    --btn-close-pressed-text: #6C1318;
+    --btn-close-pressed-border: 1.5px solid #6C1318;
+
+
+    /* ── Reject — solid red-pink ─────────────────────────────────── */
+    --btn-reject-bg: #E87D82;
+    --btn-reject-text: #2B0809;
+    --btn-reject-border: none;
+    --btn-reject-hover-bg: #F0A8AC;
+    --btn-reject-hover-text: #2B0809;
+    --btn-reject-pressed-bg: #E05259;
+    --btn-reject-pressed-text: #2B0809;
+
+    /* ── Delete — solid dark red (destructive) ───────────────────── */
+    --btn-delete-bg: #B8141D;
+    --btn-delete-text: #FFFFFF;
+    --btn-delete-border: none;
+    --btn-delete-hover-bg: #D9262F;
+    --btn-delete-hover-text: #FFFFFF;
+    --btn-delete-pressed-bg: #6C1318;
+    --btn-delete-pressed-text: #FFFFFF;
+
+    /* ── Disabled — md / sm / lg ─────────────────────────────────── */
+    /* Solid grey fill, text muted, no border                        */
+    --btn-disabled-bg: #BFBFBF;
+    --btn-disabled-text: #FFFFFF;
+    --btn-disabled-border: none;
+
+    /* ── Disabled — xs only ──────────────────────────────────────── */
+    /* White bg + subtle visible border + lighter grey text          */
+    /* Matches the small-button disabled style in the design spec     */
+    --btn-xs-disabled-bg: #F2F2F2;
+    --btn-xs-disabled-text: #666666;
+    --btn-xs-disabled-border: none;
+
+        /* ── Draft - xs — solid green ─────────────────────────────────────── */
+    --btn-xs-draft-bg: #59D926;
+    --btn-xs-draft-text: #24570F;
+    --btn-xs-draft-border: none;
+    --btn-xs-draft-hover-bg: #7AE052;
+    --btn-xs-draft-hover-text: #24570F;
+    --btn-xs-draft-pressed-bg: #358217;
+    --btn-xs-draft-pressed-text: #FFFFFF;
+
+
+    /* ── Hold -xs — solid orange ─────────────────────────────────────── */
+    --btn-xs-hold-bg: #FF6A00;
+    --btn-xs-hold-text: #4C2000;
+    --btn-xs-hold-border: none;
+    --btn-xs-hold-hover-bg: #FF8833;
+    --btn-xs-hold-hover-text: #4C2000;
+    --btn-xs-hold-pressed-bg: #803500;
+    --btn-xs-hold-pressed-text: #FFFFFF;
+
+
+        /* ── Reject xs — solid red-pink ─────────────────────────────────── */
+    --btn-xs-reject-bg: #E05259;
+    --btn-xs-reject-text: #2B0809;
+    --btn-xs-reject-border: none;
+    --btn-xs-reject-hover-bg: #E87D82;
+    --btn-xs-reject-hover-text: #2B0809;
+    --btn-xs-reject-pressed-bg: #D9262F;
+    --btn-xs-reject-pressed-text: #2B0809;
+
+
+}

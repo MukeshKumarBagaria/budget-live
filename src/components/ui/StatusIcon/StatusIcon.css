@@ -1,0 +1,171 @@
+/**
+ * StatusIcon.css
+ * ─────────────────────────────────────────────────────────────────
+ * Layered outer ring + inner circle + icon.
+ *
+ * Color tokens taken DIRECTLY from WorklistStats.css and index.css
+ * so every tone matches the existing design system exactly.
+ *
+ * Structure:
+ *   .status-icon          → outer ring (halo)
+ *   .status-icon__inner   → inner filled circle
+ *   .status-icon__icon    → the icon glyph
+ */
+
+/* ── Base layout ──────────────────────────────────────────────── */
+.status-icon {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  border-radius:   50%;
+  flex-shrink:     0;
+  position:        relative;
+  transition:      transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-icon__inner {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  border-radius:   50%;
+  flex-shrink:     0;
+}
+
+.status-icon__icon {
+  display:    block;
+  flex-shrink: 0;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   TONES — exact values from WorklistStats.css icon rules:
+     outer  = border-color  (ring / halo)
+     inner  = background    (filled circle)
+     icon   = color         (glyph)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── info / total  (blue) ─────────────────────────────────────
+   WorklistStats: border 6px solid #E5F4FF / bg #A3D3F5 / color blue-600
+*/
+.status-icon--info {
+  background-color: #E5F4FF;                        /* blue-25  */
+}
+.status-icon--info .status-icon__inner {
+  background-color: #A3D3F5;                        /* blue-100 */
+}
+.status-icon--info .status-icon__icon {
+  color: var(--color-blue-600, #1B557E);            /* blue-600 */
+}
+
+/* ── success / approved  (green) ─────────────────────────────
+   WorklistStats: border #DEF7D4 / bg #BDF0A8 / color green-500
+*/
+.status-icon--success {
+  background-color: #DEF7D4;                        /* green-50  */
+}
+.status-icon--success .status-icon__inner {
+  background-color: #BDF0A8;                        /* green-100 */
+}
+.status-icon--success .status-icon__icon {
+  color: var(--color-green-500, #2C6C13);           /* green-500 */
+}
+
+/* ── warning / pending  (yellow) ─────────────────────────────
+   WorklistStats: border #FFF3CC / bg #FFE799 / color yellow-700
+*/
+.status-icon--warning {
+  background-color: #FFF3CC;                        /* yellow-50  */
+}
+.status-icon--warning .status-icon__inner {
+  background-color: #FFE799;                        /* yellow-100 */
+}
+.status-icon--warning .status-icon__icon {
+  color: var(--color-yellow-700, #8A6D0F);          /* yellow-700 */
+}
+
+/* ── error / rejected  (red) ─────────────────────────────────
+   WorklistStats: border #F7D4D5 / bg #F0A8AC / color red-600
+*/
+.status-icon--error {
+  background-color: #F7D4D5;                        /* red-50  */
+}
+.status-icon--error .status-icon__inner {
+  background-color: #F0A8AC;                        /* red-100 */
+}
+.status-icon--error .status-icon__icon {
+  color: var(--color-red-600, #6C1318);             /* red-600 */
+}
+
+/* ── hold / caution  (orange / peach) ────────────────────────
+   The peach/salmon icon from Image 5. Softer than red error,
+   more urgent than yellow warning. Uses the "hold" button
+   palette from button.css:
+     orange-50  #FFF0E5 → outer ring
+     orange-100 #FFE1CC → inner circle
+     orange-600 #662A00 → icon (dark for contrast)
+
+   Semantics: on-hold records, caution, requires-attention
+   without full error severity.
+*/
+.status-icon--hold {
+  background-color: var(--color-orange-50,  #FFF0E5); /* orange-50  */
+}
+.status-icon--hold .status-icon__inner {
+  background-color: var(--color-orange-100, #FFE1CC); /* orange-100 */
+}
+.status-icon--hold .status-icon__icon {
+  color:            var(--color-orange-600, #662A00); /* orange-600 */
+}
+
+/* ── neutral / locked  (grey) ────────────────────────────────
+   For locked, disabled, archived, no-status states.
+*/
+.status-icon--neutral {
+  background-color: var(--color-grey-50,  #F2F2F2);
+}
+.status-icon--neutral .status-icon__inner {
+  background-color: var(--color-grey-100, #D9D9D9);
+}
+.status-icon--neutral .status-icon__icon {
+  color:            var(--color-grey-500, #666666);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   MODIFIERS
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Pulse ────────────────────────────────────────────────────
+   Same animation as the existing Modal component.
+*/
+@keyframes statusIconPulse {
+  0%,  100% { transform: scale(1);    opacity: 1;    }
+  50%        { transform: scale(1.1); opacity: 0.85; }
+}
+
+.status-icon--pulse {
+  animation: statusIconPulse 2.4s ease-in-out infinite;
+}
+
+/* ── Shadow — tone-tinted drop shadow ────────────────────────── */
+.status-icon--shadow {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.status-icon--success.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(53, 130, 23, 0.22);
+}
+.status-icon--error.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(184, 20, 29, 0.22);
+}
+.status-icon--warning.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(255, 195, 0, 0.28);
+}
+.status-icon--info.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(27, 100, 152, 0.22);
+}
+.status-icon--hold.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(255, 106, 0, 0.22);
+}
+.status-icon--neutral.status-icon--shadow {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}

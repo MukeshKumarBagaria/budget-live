@@ -1,0 +1,142 @@
+/**
+ * DataTable Component Styles
+ * Dark blue-700 header, grey-200 borders, white body
+ * Responsive design for all screen sizes
+ */
+
+.data-table {
+    width: 100%;
+}
+
+.data-table__wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 0 0 8px 8px;
+    border: 1.5px solid var(--color-accent-grey-200, #BFBFBF);
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on mobile */
+}
+
+.data-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 14px;
+}
+
+/* Header — dark blue-700 */
+.data-table__table thead tr {
+    background: var(--color-brand-blue-700, #194666);
+}
+
+.data-table__table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    border-right: 1.5px solid var(--color-accent-grey-200, #BFBFBF);
+    border-bottom: 1.5px solid var(--color-accent-grey-200, #BFBFBF);
+}
+
+.data-table__table th:last-child,
+.data-table__table td:last-child {
+    border-right: none;
+}
+
+/* Body rows — white background */
+.data-table__table td {
+    padding: 12px 16px;
+    color: var(--color-brand-blue-900, #132939);
+    background-color: #FFFFFF;
+    border-bottom: 1.5px solid var(--color-accent-grey-200, #BFBFBF);
+    border-right: 1.5px solid var(--color-accent-grey-200, #BFBFBF);
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.data-table__table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Empty state */
+.data-table__empty {
+    text-align: center;
+    padding: 24px 16px !important;
+    color: #808080;
+    font-style: italic;
+}
+
+/* Responsive Design */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .data-table__table {
+        font-size: 13px;
+    }
+
+    .data-table__table th {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .data-table__table td {
+        padding: 10px 12px;
+    }
+
+    .data-table__empty {
+        padding: 20px 12px !important;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    .data-table__table {
+        font-size: 12px;
+    }
+
+    .data-table__table th {
+        padding: 8px 10px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .data-table__table td {
+        padding: 8px 10px;
+    }
+
+    .data-table__empty {
+        padding: 16px 10px !important;
+        font-size: 12px;
+    }
+
+    /* Hide borders on small screens for better readability */
+    .data-table__table th {
+        border-right: 1px solid var(--color-accent-grey-200, #BFBFBF);
+    }
+
+    .data-table__table td {
+        border-right: 1px solid var(--color-accent-grey-200, #BFBFBF);
+    }
+}
+
+/* Extra small devices (below 360px) */
+@media (max-width: 360px) {
+    .data-table__table {
+        font-size: 11px;
+    }
+
+    .data-table__table th {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .data-table__table td {
+        padding: 6px 8px;
+    }
+
+    .data-table__wrap {
+        border: 1px solid var(--color-accent-grey-200, #BFBFBF);
+    }
+}
