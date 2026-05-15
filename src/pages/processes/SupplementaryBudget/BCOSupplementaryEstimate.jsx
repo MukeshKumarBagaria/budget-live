@@ -65,7 +65,7 @@ export default function BCOSupplementaryEstimate() {
                     probableExp: '', totalRequirement: '', savingMode: false,
                     savingFromSurrender: 'none', savingFromReappropriation: 'none',
                     sharingSource: '', sharingPercentage: '',
-                    centreShare: '', stateShare: '', remarks: '', attachmentName: '', attachmentName: '',
+                    centreShare: '', stateShare: '', remarks: '', attachmentName: '',
                 };
             });
             return next;
